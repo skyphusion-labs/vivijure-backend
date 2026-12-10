@@ -85,7 +85,7 @@ onnxruntime-gpu>=1.21.0,<1.27.0
 # the validated env); add only if a future tokenizer requires them.
 
 # --- serverless SDK + R2 object I/O : floors (import-validated, not render-exercised) ---
-runpod>=2.2.1
+runpod>=2.4.1
 boto3>=1.44.19
 
 # --- finishing stage (RIFE interpolation + face restore) ---
