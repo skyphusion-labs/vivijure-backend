@@ -7,6 +7,8 @@ name: Test and Native Code Coverage
 # nowhere. pytest runs and gates either way.
 
 on:
+  merge_group:
+    types: [checks_requested]
   push:
     branches: [main]
   pull_request:
