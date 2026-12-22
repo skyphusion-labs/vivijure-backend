@@ -51,8 +51,13 @@ updates:
       # onnxruntime-gpu 1.31 allows a CUDA 13 wheel. The base is CUDA 12.8
       # (test_onnxruntime_pin.py, backend#346). Ignore until that base moves.
       - dependency-name: "onnxruntime-gpu"
-      # huggingface-hub 2.x does not resolve with the pinned diffusers line.
-      # Revisit when diffusers permits 2.x.
+      # transformers >=5.25.0 requires huggingface-hub >=2.4.0, and deploy/requirements.txt pins
+      # huggingface_hub 1.x (backend#206), so no such bump resolves (dependabot #672). 5.24.1 is the
+      # newest release that accepts the 1.x pin. Remove this entry AND the huggingface-hub one below
+      # when backend#671 (hub 2.x migration, runtime-class, needs a GPU image proof) is done.
+      - dependency-name: "transformers"
+        versions: [">=5.25.0"]
+      # huggingface-hub 2.x is that migration: backend#671, not a bare bump.
       - dependency-name: "huggingface-hub"
         update-types: ["version-update:semver-major"]
     groups:
