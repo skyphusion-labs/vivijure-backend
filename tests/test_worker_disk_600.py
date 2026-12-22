@@ -9,6 +9,7 @@ writes, a disk below a floor fails a job before it starts, and either (or any EN
 import errno
 import json
 import subprocess
+from types import SimpleNamespace
 
 import pytest
 
@@ -20,8 +21,12 @@ from vivijure_backend.harness.progress import ProgressEmitter
 # ------------------------------------------------------------------ disk.py
 
 
-def test_free_bytes_measures_a_path_that_does_not_exist_yet_at_its_parent(tmp_path):
-    assert disk.free_bytes(tmp_path / "not" / "yet") == disk.free_bytes(tmp_path) > 0
+def test_free_bytes_measures_a_path_that_does_not_exist_yet_at_its_parent(tmp_path, monkeypatch):
+    # A fake disk_usage, because two live readings differ when anything writes to the disk between them (#683).
+    seen = []
+    monkeypatch.setattr(disk.shutil, "disk_usage", lambda p: seen.append(p) or SimpleNamespace(free=123))
+    assert disk.free_bytes(tmp_path / "not" / "yet") == 123
+    assert seen == [tmp_path]
 
 
 def test_free_gb_is_none_when_it_cannot_measure(monkeypatch):
