@@ -37,7 +37,7 @@ torchao==0.17.0           # fp8 quant for the keyframe + i2v paths. 0.18.0 impor
                           # (1.0.15 H200 smoke s1-41aa1926802e). 0.17 logs "skipping cpp
                           # extensions (needs torch>=2.11)" on this cu128 line; fp8 still runs
                           # via the Python path. Do not bump past 0.17 while torch stays 2.7.1.
-imageio==2.38.2
+imageio==2.39.0
 imageio-ffmpeg==0.8.2     # Wan frame export (diffusers.utils.export_to_video)
 av==18.1.1                # PyAV: the imageio plugin="pyav" backend finish.py uses for frame-
                           # accurate clip read/write (immeta/imiter/imwrite). Without it the
